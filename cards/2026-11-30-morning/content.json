@@ -34,13 +34,13 @@
    "type": "reveal",
    "tag": "01 · 아침 이슈",
    "category": "정책",
-   "answer": "<span style='font-size:84px;line-height:1.12;display:block'>드디어<br>납입 결정!</span>",
-   "answer_sub": "약정액 10.76조 원을 실제로 걷기로(캐피털콜) 했어요.<br>여기에 <b>발동 기준 재검토</b>·<b>증액 논의</b>가 겹쳤어요.",
+   "answer": "<span style='font-size:100px;line-height:1.12;display:block'>캐피털콜</span>",
+   "answer_sub": "약정만 해 둔 10.76조 원을 <b>실제로 걷기로</b> 했어요.<br>여기에 <b>발동 기준 재검토</b>·<b>증액 논의</b>가 겹쳤어요.",
    "cards": [
     {
      "emoji": "💰",
      "title": "약정에서<br>납입으로",
-     "sub": "10.76조 원 전액<br>캐피털콜 결정"
+     "sub": "10.76조 원 전액<br>실제 납입 결정"
     },
     {
      "emoji": "📏",
