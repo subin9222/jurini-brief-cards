@@ -36,9 +36,11 @@ def main():
 
     # 1. 연재
     threads = (ROOT / "THREADS.md").read_text(encoding="utf-8")
-    follow = "후속" in cap[:200]
-    if follow:
-        add("후속" in "\n".join(lines[:3]), "연재: 캡션 1~3줄에 '후속' 안내")
+    # 2026-11-30 운영자 지시: 캡션에도 연재 안내 줄(후속·N일째·N편) 금지
+    serial = [l for l in lines if __import__("re").search(r"후속|\d+\s*일째|\d+\s*편째?|시리즈|연재", l) and not l.startswith("#")]
+    add(not serial, "캡션·릴스 캡션에 '후속이에요' 같은 연재 안내 없음", " / ".join(serial)[:80])
+    rl = [l for l in reel.splitlines() if __import__("re").search(r"후속|\d+\s*일째|시리즈|연재", l)]
+    add(not rl, "릴스 캡션에 연재 안내 없음", " / ".join(rl)[:80])
     # 2026-11-30 운영자 지시: 표지 pill에 연재 표시(후속·N일째·N편·시리즈) 금지, 그날 내용으로
     pill = cover.get("pill", "")
     add(not re.search(r"후속|\d+\s*일째|\d+\s*편|시리즈|연재", pill), "표지 pill에 '후속·N일째·N편' 같은 연재 표시 없음(내용으로)", pill)
