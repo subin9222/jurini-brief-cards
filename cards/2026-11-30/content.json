@@ -211,13 +211,13 @@
   {
    "type": "term",
    "tag": "05 · 오늘의 용어",
-   "term": "매수 사이드카",
-   "def_html": "코스피200 선물이 <b style='color:var(--yellow)'>5% 넘게 올라 1분간 이어지면</b><br>프로그램 매수 주문을 <b style='color:var(--yellow)'>5분 동안</b> 멈추는 장치예요.",
-   "analogy_title": "고속도로로 비유하면",
-   "analogy_html": "차가 너무 빨리 몰리면<br>진입로 차단기만<br><b>5분</b> 내렸다가<br>다시 열어요.",
-   "memo_html": "오늘은 낮 12시 16분, 선물이 <b>+5.05%</b>일 때 걸렸어요.<br>멈추는 건 <b>프로그램 매매뿐</b>이라 일반 주문은 그대로 되고,<br>하루 1번만 발동해요.",
+   "term": "담보비율 140%룰",
+   "def_html": "신용융자 계좌의 <b style='color:var(--yellow)'>담보 평가액 ÷ 빌린 돈</b>이에요.<br>증권사는 이 비율을 <b style='color:var(--yellow)'>140% 이상</b>으로 지키게 돼 있어요.",
+   "analogy_title": "전당포로 비유하면",
+   "analogy_html": "맡긴 시계 값이<br>빌린 돈의 <b>1.4배</b> 밑으로<br>떨어지면 돈을 더 내거나<br>시계가 팔려요.",
+   "memo_html": "1,000만 원 빌려 2,000만 원어치 샀다면<br><b>1,400만 원</b> 밑에서 반대매매 대상이에요.<br>지금은 <b>1/31까지 면제</b> 중, 끝나면 담보 요구가 늘 수 있어요.",
    "mascot": "explain",
-   "analogy_img": "highway_pause",
+   "analogy_img": "pawn_watch",
    "mascot_h": 200
   },
   {
