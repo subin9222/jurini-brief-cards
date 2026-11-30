@@ -1,115 +1,119 @@
 {
-  "_설명": "표지에 쓰는 인물 캐리커처 도감(배경을 지운 PNG). 도감에 없는 인물만 Higgsfield로 새로 그려 여기에 추가한다. 키는 영문 이름.",
-  "trump": {
-    "name": "트럼프 美 대통령",
-    "poses": {
-      "point": "trump_point.png"
-    },
-    "made": {
-      "point": "2026-11-23 Higgsfield gpt_image_2_6"
-    }
+ "_설명": "표지에 쓰는 인물 캐리커처 도감(배경을 지운 PNG). 도감에 없는 인물만 Higgsfield로 새로 그려 여기에 추가한다. 키는 영문 이름.",
+ "trump": {
+  "name": "트럼프 美 대통령",
+  "poses": {
+   "point": "trump_point.png"
   },
-  "cook": {
-    "name": "팀 쿡 애플 이사회 의장",
-    "poses": {
-      "stand": "cook_stand.png"
-    },
-    "made": {
-      "stand": "2026-11-23 Higgsfield gpt_image_2_6"
-    }
-  },
-  "jurini": {
-    "name": "주린이(계정 캐릭터)",
-    "poses": {
-      "surprised": "jurini_surprised.png",
-      "explain": "jurini_explain.png",
-      "thinking": "jurini_thinking.png",
-      "worried": "jurini_worried.png",
-      "cheer": "jurini_cheer.png"
-    },
-    "made": {
-      "surprised": "2026-11-23 Higgsfield gpt_image_2_6 (참고: tools/assets/avatar.png)",
-      "explain": "2026-11-23 Higgsfield gpt_image_2_6 (참고: avatar.png)",
-      "thinking": "2026-11-23 Higgsfield gpt_image_2_6 (참고: avatar.png)",
-      "worried": "2026-11-23 Higgsfield gpt_image_2_6 (참고: avatar.png)",
-      "cheer": "2026-11-23 Higgsfield gpt_image_2_6 (참고: avatar.png)"
-    },
-    "메모": "계정 고유 캐릭터. 표지 cover_issue의 \"mascot\": \"<pose>\"로 사용 → tools/cast/jurini_<pose>.png",
-    "포즈 쓰임": {
-      "surprised": "표지",
-      "explain": "정답 공개·용어 설명",
-      "thinking": "수급·내일 전망",
-      "worried": "하락한 날의 시장 페이지",
-      "cheer": "상승한 날의 시장 페이지"
-    }
-  },
-  "_analogy": {
-    "설명": "용어 비유 그림. tools/cast/analogy/<영문키>.png. 용어 카드의 analogy_img로 사용. 없으면 Higgsfield로 새로 그려 추가.",
-    "sandbag": {
-      "용어": "증안펀드(모래주머니 비유)",
-      "made": "2026-11-23 Higgsfield gpt_image_2_6"
-    },
-    "aircon": {
-      "용어": "금통위(에어컨 리모컨 비유: 뜨거우면 금리 올려 식힘)",
-      "made": "2026-11-23 Higgsfield gpt_image_2_6 (작업 ID f588fdfd-c282-4c97-b346-374c75f10eab)"
-    },
-    "sneaker_buyback": {
-      "용어": "숏커버링(빌린 운동화를 서둘러 되사 갚는 비유)",
-      "made": "2026-11-24 Higgsfield gpt_image_2_6 (작업 ID cb0f8e43-6d0f-4281-99a2-6faae85575bc)"
-    },
-    "apple_harvest": {
-      "용어": "차익실현(사과값이 오르자 한꺼번에 따서 팔면 값이 내려가는 비유)",
-      "made": "2026-11-25 Higgsfield gpt_image_2_6 (작업 ID e32f900e-90d6-4139-b5a9-f09c3feb638b)"
-    },
-    "bakery_toll": {
-      "용어": "과잉생산(빵을 너무 많이 구운 빵집 → 옆 동네가 통행료를 받는 비유)",
-      "made": "2026-11-26 Higgsfield gpt_image_2_6 (작업 ID 76220709-9e43-4497-844a-ba6051c2a7e7)",
-      "메모": "2026-11-26 아침 관세 표지용으로 그렸으나 운영자 요청으로 엔비디아 표지로 바뀌어 미사용"
-    },
-    "star_report": {
-      "용어": "신용등급(약속을 잘 지킨 친구의 별점표, 별점이 깎이면 이자가 오르는 비유)",
-      "made": "2026-11-26 Higgsfield gpt_image_2_6 (작업 ID 4fab49ef-b7f8-424c-9183-23f8ac656a26)"
-    },
-    "short_sneaker": {
-      "용어": "공매도(빌린 운동화를 팔고, 값이 내린 뒤 사서 돌려주는 비유)",
-      "made": "2026-11-26 Higgsfield gpt_image_2_6 (작업 ID c6174115-4f91-4abf-8b61-9ba7942eb30c)"
-    },
-    "highway_pause": {
-      "용어": "사이드카(고속도로 차단기를 잠깐 내려 숨 고르는 비유)",
-      "made": "2026-11-27 Higgsfield gpt_image_2_6 (작업 ID 5aaadf81-7e55-4899-b87d-51027eb18f2b)",
-      "메모": "2026-11-27 사이드카 용어용으로 그렸으나 미사용(11-30 오후에도 시안에만 쓰고 최종은 140%룰로 바뀜)"
-    },
-    "watering_rotation": {
-      "용어": "순환매(물뿌리개가 화분을 차례로 옮겨 다니며 물 받은 화분만 잠깐 자라는 비유)",
-      "made": "2026-11-27 Higgsfield gpt_image_2_6 (작업 ID ae1045ae-301b-475a-ba2d-c716b1ac6730)"
-    },
-    "piggy_call": {
-      "용어": "캐피털콜(종이 울리면 저금통들이 한 항아리에 동전을 붓는 비유)",
-      "made": "2026-11-29 Higgsfield gpt_image_2_6 (작업 ID 8a013596-1633-4622-b1e0-f49a959725c9)"
-    },
-    "fragile_scale": {
-      "용어": "위험가중치(깨지기 쉬운 짐을 몇 배 무겁게 다는 저울 비유)",
-      "made": "2026-11-30 Higgsfield gpt_image_2_6 (작업 ID 639e111c-2375-4d32-9048-e853a7d8fbe3)",
-      "메모": "2026-11-30 오후 위험가중치 용어용으로 그렸으나 운영자 수정 요청으로 용어가 매수 사이드카로 바뀌어 미사용"
-    },
-    "pawn_watch": {
-      "용어": "담보비율 140%룰(전당포에 맡긴 시계 값이 떨어지면 돈을 더 내거나 시계가 팔리는 비유)",
-      "made": "2026-11-30 Higgsfield gpt_image_2_6 (작업 ID 1ab65659-ee56-455a-801c-6268d3376664)"
-    }
-  },
-  "_music": {
-    "설명": "릴스 배경음악(우리 전용, Higgsfield elevenlabs_music_v2_5로 생성, 25초, 보컬 없음). tools/music/<키>.mp3, 기본곡은 tools/music/default.txt",
-    "lofi": "밝은 로파이 92BPM (2026-11-23)",
-    "marimba": "마림바·피치카토 110BPM (2026-11-23)",
-    "ticker": "미니멀 전자음·시세판 틱 100BPM (2026-11-23)"
-  },
-  "huang": {
-    "name": "젠슨 황 엔비디아 CEO",
-    "poses": {
-      "stand": "huang_stand.png"
-    },
-    "made": {
-      "stand": "2026-11-24 Higgsfield gpt_image_2_6 (작업 ID e5f16806-a9c4-4054-b51b-e003c92ba4b9)"
-    }
+  "made": {
+   "point": "2026-11-23 Higgsfield gpt_image_2_6"
   }
+ },
+ "cook": {
+  "name": "팀 쿡 애플 이사회 의장",
+  "poses": {
+   "stand": "cook_stand.png"
+  },
+  "made": {
+   "stand": "2026-11-23 Higgsfield gpt_image_2_6"
+  }
+ },
+ "jurini": {
+  "name": "주린이(계정 캐릭터)",
+  "poses": {
+   "surprised": "jurini_surprised.png",
+   "explain": "jurini_explain.png",
+   "thinking": "jurini_thinking.png",
+   "worried": "jurini_worried.png",
+   "cheer": "jurini_cheer.png"
+  },
+  "made": {
+   "surprised": "2026-11-23 Higgsfield gpt_image_2_6 (참고: tools/assets/avatar.png)",
+   "explain": "2026-11-23 Higgsfield gpt_image_2_6 (참고: avatar.png)",
+   "thinking": "2026-11-23 Higgsfield gpt_image_2_6 (참고: avatar.png)",
+   "worried": "2026-11-23 Higgsfield gpt_image_2_6 (참고: avatar.png)",
+   "cheer": "2026-11-23 Higgsfield gpt_image_2_6 (참고: avatar.png)"
+  },
+  "메모": "계정 고유 캐릭터. 표지 cover_issue의 \"mascot\": \"<pose>\"로 사용 → tools/cast/jurini_<pose>.png",
+  "포즈 쓰임": {
+   "surprised": "표지",
+   "explain": "정답 공개·용어 설명",
+   "thinking": "수급·내일 전망",
+   "worried": "하락한 날의 시장 페이지",
+   "cheer": "상승한 날의 시장 페이지"
+  }
+ },
+ "_analogy": {
+  "설명": "용어 비유 그림. tools/cast/analogy/<영문키>.png. 용어 카드의 analogy_img로 사용. 없으면 Higgsfield로 새로 그려 추가.",
+  "sandbag": {
+   "용어": "증안펀드(모래주머니 비유)",
+   "made": "2026-11-23 Higgsfield gpt_image_2_6"
+  },
+  "aircon": {
+   "용어": "금통위(에어컨 리모컨 비유: 뜨거우면 금리 올려 식힘)",
+   "made": "2026-11-23 Higgsfield gpt_image_2_6 (작업 ID f588fdfd-c282-4c97-b346-374c75f10eab)"
+  },
+  "sneaker_buyback": {
+   "용어": "숏커버링(빌린 운동화를 서둘러 되사 갚는 비유)",
+   "made": "2026-11-24 Higgsfield gpt_image_2_6 (작업 ID cb0f8e43-6d0f-4281-99a2-6faae85575bc)"
+  },
+  "apple_harvest": {
+   "용어": "차익실현(사과값이 오르자 한꺼번에 따서 팔면 값이 내려가는 비유)",
+   "made": "2026-11-25 Higgsfield gpt_image_2_6 (작업 ID e32f900e-90d6-4139-b5a9-f09c3feb638b)"
+  },
+  "bakery_toll": {
+   "용어": "과잉생산(빵을 너무 많이 구운 빵집 → 옆 동네가 통행료를 받는 비유)",
+   "made": "2026-11-26 Higgsfield gpt_image_2_6 (작업 ID 76220709-9e43-4497-844a-ba6051c2a7e7)",
+   "메모": "2026-11-26 아침 관세 표지용으로 그렸으나 운영자 요청으로 엔비디아 표지로 바뀌어 미사용"
+  },
+  "star_report": {
+   "용어": "신용등급(약속을 잘 지킨 친구의 별점표, 별점이 깎이면 이자가 오르는 비유)",
+   "made": "2026-11-26 Higgsfield gpt_image_2_6 (작업 ID 4fab49ef-b7f8-424c-9183-23f8ac656a26)"
+  },
+  "short_sneaker": {
+   "용어": "공매도(빌린 운동화를 팔고, 값이 내린 뒤 사서 돌려주는 비유)",
+   "made": "2026-11-26 Higgsfield gpt_image_2_6 (작업 ID c6174115-4f91-4abf-8b61-9ba7942eb30c)"
+  },
+  "highway_pause": {
+   "용어": "사이드카(고속도로 차단기를 잠깐 내려 숨 고르는 비유)",
+   "made": "2026-11-27 Higgsfield gpt_image_2_6 (작업 ID 5aaadf81-7e55-4899-b87d-51027eb18f2b)",
+   "메모": "2026-11-27 사이드카 용어용으로 그렸으나 미사용(11-30 오후에도 시안에만 쓰고 최종은 140%룰로 바뀜)"
+  },
+  "watering_rotation": {
+   "용어": "순환매(물뿌리개가 화분을 차례로 옮겨 다니며 물 받은 화분만 잠깐 자라는 비유)",
+   "made": "2026-11-27 Higgsfield gpt_image_2_6 (작업 ID ae1045ae-301b-475a-ba2d-c716b1ac6730)"
+  },
+  "piggy_call": {
+   "용어": "캐피털콜(종이 울리면 저금통들이 한 항아리에 동전을 붓는 비유)",
+   "made": "2026-11-29 Higgsfield gpt_image_2_6 (작업 ID 8a013596-1633-4622-b1e0-f49a959725c9)"
+  },
+  "fragile_scale": {
+   "용어": "위험가중치(깨지기 쉬운 짐을 몇 배 무겁게 다는 저울 비유)",
+   "made": "2026-11-30 Higgsfield gpt_image_2_6 (작업 ID 639e111c-2375-4d32-9048-e853a7d8fbe3)",
+   "메모": "2026-11-30 오후 위험가중치 용어용으로 그렸으나 운영자 수정 요청으로 용어가 매수 사이드카로 바뀌어 미사용"
+  },
+  "pawn_watch": {
+   "용어": "담보비율 140%룰(전당포에 맡긴 시계 값이 떨어지면 돈을 더 내거나 시계가 팔리는 비유)",
+   "made": "2026-11-30 Higgsfield gpt_image_2_6 (작업 ID 1ab65659-ee56-455a-801c-6268d3376664)"
+  },
+  "voucher_vault": {
+   "용어": "ADR(본점 금고에 둔 상자를 바다 건너 매장에서 교환권으로 파는 비유)",
+   "made": "2026-12-01 Higgsfield gpt_image_2_6 (작업 ID 1bc49e58-4826-442b-a8b4-2e17de290ebd)"
+  }
+ },
+ "_music": {
+  "설명": "릴스 배경음악(우리 전용, Higgsfield elevenlabs_music_v2_5로 생성, 25초, 보컬 없음). tools/music/<키>.mp3, 기본곡은 tools/music/default.txt",
+  "lofi": "밝은 로파이 92BPM (2026-11-23)",
+  "marimba": "마림바·피치카토 110BPM (2026-11-23)",
+  "ticker": "미니멀 전자음·시세판 틱 100BPM (2026-11-23)"
+ },
+ "huang": {
+  "name": "젠슨 황 엔비디아 CEO",
+  "poses": {
+   "stand": "huang_stand.png"
+  },
+  "made": {
+   "stand": "2026-11-24 Higgsfield gpt_image_2_6 (작업 ID e5f16806-a9c4-4054-b51b-e003c92ba4b9)"
+  }
+ }
 }

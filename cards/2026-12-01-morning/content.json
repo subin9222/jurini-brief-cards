@@ -1,0 +1,191 @@
+{
+ "date_label": "2026. 12. 1 (화) 아침",
+ "cards": [
+  {
+   "type": "cover_issue",
+   "pill": "메모리주 급반등",
+   "title_html": "엔비디아는 잠잠한데<br><em>메모리는 +6%대</em>,<br><em>밤사이 왜?</em>",
+   "title_size": 90,
+   "quote_by": "기준: 11/30(현지) 종가, 전일 종가 대비",
+   "scene_top": 0,
+   "target": "왜?",
+   "target_kind": "card",
+   "speaker_kind": "none",
+   "question_html": "정답과 카드 3장, 바로 다음 장 👉",
+   "source": "서울신문·톱스타뉴스·로이터(마켓스크리너)·블록미디어",
+   "sticker": "+6.73%",
+   "mascot": "surprised",
+   "ticker": [
+    {
+     "name": "반도체",
+     "value": "+2.74%"
+    },
+    {
+     "name": "마이크론",
+     "value": "+6.73%"
+    },
+    {
+     "name": "하닉ADR",
+     "value": "+6.66%"
+    }
+   ]
+  },
+  {
+   "type": "reveal",
+   "tag": "01 · 아침 이슈",
+   "category": "미국·반도체",
+   "answer": "<span style='font-size:104px;line-height:1.12;display:block'>AI주 되사기</span>",
+   "answer_sub": "몇 주간 빠진 AI 관련주에 <b>저점 매수</b>가 이어졌어요.<br>그 힘이 엔비디아보다 <b>메모리주</b>에 더 크게 몰렸어요.",
+   "cards": [
+    {
+     "emoji": "🔁",
+     "title": "이틀째<br>되사기",
+     "sub": "AI주 매도세 뒤<br>반등이 이어졌어요"
+    },
+    {
+     "emoji": "💾",
+     "title": "메모리가<br>앞장",
+     "sub": "마이크론 +6.73%<br>SK하닉 ADR +6.66%"
+    },
+    {
+     "emoji": "😶",
+     "title": "엔비디아는<br>소폭",
+     "sub": "1% 안팎 상승<br>이번 주 청문회"
+    }
+   ],
+   "bullets": [
+    "반도체 지수 상승 폭은 <b>나스닥(+1.45%)의 약 2배</b>였어요",
+    "메모리 쪽만 따로 오른 <b>새 재료</b>는 보도되지 않았어요",
+    "가격 반등과 <b>업황 개선</b>은 나눠서 봐야 해요"
+   ],
+   "source": "톱스타뉴스(로이터 인용)·로이터(마켓스크리너)·서울신문·블록미디어",
+   "mascot": "explain"
+  },
+  {
+   "type": "issue",
+   "tag": "02 · 핵심 숫자",
+   "category": "반도체",
+   "title_html": "반도체, <em>나스닥의 약 2배</em><br>올랐어요",
+   "stats": [
+    {
+     "label": "필라델피아 반도체",
+     "value": "+2.74%",
+     "dir": "up",
+     "sub": "9,438.71"
+    },
+    {
+     "label": "마이크론",
+     "value": "+6.73%",
+     "dir": "up",
+     "sub": "690.46달러"
+    },
+    {
+     "label": "SK하이닉스 ADR",
+     "value": "+6.66%",
+     "dir": "up",
+     "sub": "127.46달러"
+    }
+   ],
+   "chart": {
+    "type": "diverge",
+    "items": [
+     {
+      "label": "마이크론",
+      "value": 6.73,
+      "text": "+6.73%"
+     },
+     {
+      "label": "SK하닉 ADR",
+      "value": 6.66,
+      "text": "+6.66%"
+     },
+     {
+      "label": "브로드컴",
+      "value": 3.83,
+      "text": "+3.83%"
+     },
+     {
+      "label": "TSMC ADR",
+      "value": 3.4,
+      "text": "+3.40%"
+     },
+     {
+      "label": "나스닥",
+      "value": 1.45,
+      "text": "+1.45%"
+     }
+    ],
+    "row": 50
+   },
+   "bullets": [
+    "SK하닉 ADR은 7월 공모가 <b>149달러</b>보다 <b>약 14%</b> 아래",
+    "나스닥은 11월 한 달 <b>−3.77%</b>, 월말에 반등했어요",
+    "공포지수 VIX는 <b>−8.40%</b>로 불안이 조금 줄었어요"
+   ],
+   "source": "서울신문·톱스타뉴스·블록미디어·뉴시스·MTN",
+   "mascot": "cheer"
+  },
+  {
+   "type": "list",
+   "tag": "03 · 나에게 무슨 의미?",
+   "title_html": "그래서 <em>나에게</em> 무슨 의미?",
+   "items": [
+    {
+     "emoji": "💾",
+     "label": "눈여겨볼 업종",
+     "text_html": "국내 <b>메모리·반도체 장비</b>주가 밤사이 흐름을<br>이어받는지 볼 만해요(종목 추천 아님)"
+    },
+    {
+     "emoji": "🇺🇸",
+     "label": "같이 볼 변수: 젠슨 황",
+     "text_html": "오늘 밤 11시 하원 비공개 조사, 4일 0시 상원 청문회.<br>중국 수출통제 준수 여부를 <b>추궁</b>받을 예정이에요"
+    },
+    {
+     "emoji": "⚠️",
+     "label": "주의할 점",
+     "text_html": "메모리만 따로 오른 새 재료는 없었어요.<br>하루 반등을 <b>추세 전환</b>으로 단정하긴 일러요"
+    }
+   ],
+   "source": "미 하원 외교위 공지·뉴시스·SBS·천지일보·톱스타뉴스",
+   "mascot": "thinking"
+  },
+  {
+   "type": "term",
+   "tag": "04 · 오늘의 용어",
+   "term": "ADR(주식예탁증서)",
+   "def_html": "외국 회사 주식을 <b style='color:var(--yellow)'>미국 시장에서 사고팔도록</b><br>은행이 맡아 두고 발행한 증서예요.",
+   "analogy_title": "교환권으로 비유하면",
+   "analogy_html": "본점 금고에 둔 상자를<br>바다 건너 매장에서<br><b>교환권</b>으로 파는<br>셈이에요.",
+   "memo_html": "한국 장이 닫힌 밤에 거래돼 다음 날 <b>참고 지표</b>가 되지만,<br>환율·수급 차이로 본주와 <b>가격이 벌어질 수</b> 있어요.",
+   "mascot": "explain",
+   "analogy_img": "voucher_vault"
+  },
+  {
+   "type": "preview",
+   "tag": "05 · 그래서 오늘 장은?",
+   "title_html": "오늘은 <em>9시 수출 성적</em>을 보세요",
+   "items": [
+    {
+     "emoji": "📅",
+     "label": "오늘·이번 주 일정",
+     "text_html": "오늘 9시 韓 11월 수출, 오늘 밤 11시 젠슨 황 하원 조사,<br>4일 0시 상원 청문회, 4일(현지) 美 고용"
+    },
+    {
+     "emoji": "🔀",
+     "label": "만약에",
+     "text_html": "수출에서 반도체가 다시 힘을 보여 주면 밤사이 반등과 이어질 수 있고,<br>기대에 못 미치면 <b>되돌림</b>이 나올 수 있어요."
+    },
+    {
+     "emoji": "🗣️",
+     "label": "시장의 시선",
+     "text_html": "로이터 집계 전문가 8명은 11월 수출이<br>1년 전보다 <b>약 97%</b> 늘었을 것으로 봤어요."
+    }
+   ],
+   "watch_html": "반도체 수출 비중이 절반을 넘는지!",
+   "cta_title": "💬 오늘 더 궁금한 건? 1 수출 2 청문회",
+   "source": "데일리환경(로이터 집계)·시사저널e·파이낸셜뉴스·미 하원 외교위 공지·뉴시스",
+   "mascot": "thinking",
+   "mascot_h": 210
+  }
+ ]
+}
