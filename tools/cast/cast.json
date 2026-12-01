@@ -99,6 +99,10 @@
   "voucher_vault": {
    "용어": "ADR(본점 금고에 둔 상자를 바다 건너 매장에서 교환권으로 파는 비유)",
    "made": "2026-12-01 Higgsfield gpt_image_2_6 (작업 ID 1bc49e58-4826-442b-a8b4-2e17de290ebd)"
+  },
+  "rice_contract": {
+   "용어": "고정거래가격(식당이 쌀집과 매달 정한 납품가 vs 시장 좌판의 그날 값)",
+   "made": "2026-12-01 Higgsfield gpt_image_2_6 (작업 ID 8bfd5055-8964-4ae7-834a-375e2583b605)"
   }
  },
  "_music": {
