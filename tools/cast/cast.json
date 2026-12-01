@@ -103,6 +103,10 @@
   "rice_contract": {
    "용어": "고정거래가격(식당이 쌀집과 매달 정한 납품가 vs 시장 좌판의 그날 값)",
    "made": "2026-12-01 Higgsfield gpt_image_2_6 (작업 ID 8bfd5055-8964-4ae7-834a-375e2583b605)"
+  },
+  "pizza_slices": {
+   "용어": "지분 희석(피자 크기는 그대로인데 조각 수가 늘어 내 한 조각이 작아지는 비유)",
+   "made": "2026-12-02 Higgsfield gpt_image_2_6 (작업 ID 25b59883-2adc-492a-8546-a003a3c347de)"
   }
  },
  "_music": {

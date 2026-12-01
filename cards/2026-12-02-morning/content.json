@@ -1,0 +1,112 @@
+{
+ "date_label": "2026. 12. 2 (수) 아침",
+ "cards": [
+  {
+   "type": "cover_issue",
+   "pill": "엔비디아 지분설",
+   "title_html": "밤사이 반도체 <em>+4.71%</em>,<br>엔비디아 <em>주주가 될 수도</em><br><em>있다는 곳은?</em>",
+   "title_size": 84,
+   "quote_by": "기준: 12/1(현지) 종가, 필라델피아 반도체지수 전일 대비",
+   "scene_top": 0,
+   "target": "누구?",
+   "target_kind": "card",
+   "speaker_kind": "none",
+   "question_html": "정답과 카드 3장, 바로 다음 장 👉",
+   "source": "머니투데이방송·서울신문·한국경제·파이낸셜뉴스·포브스(세마포 인용)",
+   "sticker": "+4.71%",
+   "mascot": "surprised",
+   "ticker": [
+    {"name": "반도체", "value": "+4.71%"},
+    {"name": "엔비디아", "value": "+2.70%"},
+    {"name": "AMD", "value": "+8.40%"}
+   ]
+  },
+  {
+   "type": "reveal",
+   "tag": "01 · 아침 이슈",
+   "category": "미국·반도체",
+   "answer": "<span style='font-size:104px;line-height:1.12;display:block'>미국 정부</span>",
+   "answer_sub": "트럼프 대통령이 <b>정부의 엔비디아 지분 인수</b>를 진지하게 본다는<br>세마포 보도가 나오며 AI·반도체주로 돈이 몰렸어요.",
+   "cards": [
+    {"emoji": "🏛️", "title": "백악관<br>'진지하게'", "sub": "익명 고위 관계자들<br>세마포 보도"},
+    {"emoji": "🔁", "title": "인텔이<br>선례", "sub": "2025년 정부가<br>지분 약 10% 확보"},
+    {"emoji": "❓", "title": "방식은<br>미정", "sub": "엔비디아에<br>아직 제안 전"}
+   ],
+   "bullets": [
+    "인텔은 <b>보조금을 지분으로</b> 바꾼 경우였어요",
+    "엔비디아는 그런 보조금을 받은 적이 <b>없어요</b>",
+    "규모·방식이 정해지기 전까진 <b>기대</b> 단계예요"
+   ],
+   "source": "한국경제·파이낸셜뉴스·포브스·미디어펜(세마포 인용)",
+   "mascot": "explain"
+  },
+  {
+   "type": "issue",
+   "tag": "02 · 핵심 숫자",
+   "category": "반도체",
+   "title_html": "반도체, <em>나스닥의 약 3.6배</em><br>올랐어요",
+   "stats": [
+    {"label": "필라델피아 반도체", "value": "+4.71%", "dir": "up", "sub": "9,883.19"},
+    {"label": "엔비디아", "value": "+2.70%", "dir": "up", "sub": "156.67달러"},
+    {"label": "AMD", "value": "+8.40%", "dir": "up", "sub": "463.70달러"}
+   ],
+   "chart": {
+    "type": "diverge",
+    "items": [
+     {"label": "AMD", "value": 8.40, "text": "+8.40%"},
+     {"label": "팔란티어", "value": 7.22, "text": "+7.22%"},
+     {"label": "브로드컴", "value": 5.41, "text": "+5.41%"},
+     {"label": "SK하닉 ADR", "value": 5.12, "text": "+5.12%"},
+     {"label": "나스닥", "value": 1.31, "text": "+1.31%"},
+     {"label": "마이크로소프트", "value": -2.41, "text": "−2.41%"}
+    ],
+    "row": 50
+   },
+   "bullets": [
+    "정작 엔비디아보다 <b>다른 칩주</b>가 더 크게 올랐어요",
+    "AI주 안에서도 <b>MS는 −2.41%</b>로 엇갈렸어요",
+    "공포지수 VIX는 <b>−11.84%</b>, 불안이 줄었어요"
+   ],
+   "source": "서울신문·머니투데이방송·이코노미블록",
+   "mascot": "cheer"
+  },
+  {
+   "type": "list",
+   "tag": "03 · 나에게 무슨 의미?",
+   "title_html": "그래서 <em>나에게</em> 무슨 의미?",
+   "items": [
+    {"emoji": "💾", "label": "눈여겨볼 업종", "text_html": "SK하이닉스 ADR +5.12%. 국내 <b>메모리·AI 반도체</b>가<br>밤사이 흐름을 이어받는지 볼 만해요(종목 추천 아님)"},
+    {"emoji": "🛢️", "label": "같이 볼 변수: 금리·유가", "text_html": "美 10년물 <b>5.06%</b> 재돌파, 브렌트유 <b>+4.81%</b>.<br>다음 주 연준 금리 인상이 거의 기정사실이에요"},
+    {"emoji": "⚠️", "label": "주의할 점", "text_html": "익명 관계자발 보도이고 규모·방식은 없어요.<br>청문회 결과에 따라 <b>기대가 식을 수</b> 있어요"}
+   ],
+   "source": "서울신문·뉴스핌·뉴스1·한국경제·파이낸셜뉴스",
+   "mascot": "thinking"
+  },
+  {
+   "type": "term",
+   "tag": "04 · 오늘의 용어",
+   "term": "지분 희석",
+   "def_html": "회사가 <b style='color:var(--yellow)'>새 주식을 찍어</b> 누군가에게 주면<br>기존 주주의 지분 비율이 줄어드는 것이에요.",
+   "analogy_title": "피자로 비유하면",
+   "analogy_html": "피자 크기는 그대로인데<br>먹을 사람이 늘면<br>내 <b>한 조각</b>이<br>작아지는 셈이에요.",
+   "memo_html": "정부 지분이 <b>새 주식 발행</b>으로 들어오면 희석이 생겨요.<br>다만 들어온 돈으로 회사 가치가 커지면 <b>손해만은 아니에요</b>.",
+   "mascot": "explain",
+   "analogy_img": "pizza_slices"
+  },
+  {
+   "type": "preview",
+   "tag": "05 · 그래서 오늘 장은?",
+   "title_html": "오늘은 <em>반도체 대형주</em>를 보세요",
+   "items": [
+    {"emoji": "📅", "label": "오늘·이번 주 일정", "text_html": "오늘 밤 10시 15분 美 ADP 고용,<br>4일 0시 젠슨 황 상원 청문회, 4일 밤 10시 30분 美 고용"},
+    {"emoji": "🔀", "label": "만약에", "text_html": "국내 반도체가 밤사이 상승을 이어받으면 지수를 끌 수 있고,<br>금리·유가 부담이 커지면 <b>상승 폭이 줄</b> 수 있어요."},
+    {"emoji": "🗣️", "label": "시장의 시선", "text_html": "페드워치 기준 다음 주 <b>0.25%p 인상</b>은 이미 가격에 다 반영됐고,<br>1월 추가 인상 가능성도 64%로 보고 있어요."}
+   ],
+   "watch_html": "청문회 앞두고 백악관 기류가 바뀌는지!",
+   "cta_title": "💬 정부가 주주라면? 1 호재 2 부담",
+   "source": "뉴스핌·이코노미블록(WSJ 인용)·머니투데이방송·ABC뉴스",
+   "mascot": "thinking",
+   "mascot_h": 210
+  }
+ ]
+}
