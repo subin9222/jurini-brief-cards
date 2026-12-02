@@ -29,7 +29,7 @@ from pathlib import Path
 
 API = "https://graph.facebook.com/v21.0"
 IG_USER = "17841443507103115"          # @jurini.brief
-EXPECTED = "jurini.brief"
+EXPECTED = "naeil.corp"   # 2026-12-02 계정 아이디를 jurini.brief → naeil.corp 로 변경(주식회사 내일상사)
 RAW = "https://raw.githubusercontent.com/subin9222/jurini-brief-cards/main/"
 REPO = Path(__file__).resolve().parent.parent
 
@@ -128,6 +128,7 @@ def main():
     ap.add_argument("--token", required=True)
     ap.add_argument("--date")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--max-items", type=int, default=10)  # 공식 문서상 API 캐러셀 상한은 10장
     a = ap.parse_args()
     tok = Path(a.token).read_text().strip()
     check_account(tok)
@@ -150,8 +151,8 @@ def main():
 
     if a.action == "carousel":
         cards = sorted(folder.glob("card_*.jpg"))
-        if not 2 <= len(cards) <= 10:
-            raise SystemExit(f"카드가 {len(cards)}장이에요(2~10장 필요).")
+        if not 2 <= len(cards) <= a.max_items:
+            raise SystemExit(f"카드가 {len(cards)}장이에요(2~{a.max_items}장 필요).")
         caption = read_caption(folder, "caption.txt")
         children = []
         for c in cards:
