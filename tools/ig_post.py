@@ -1,4 +1,4 @@
-"""인스타그램 공식 API로 @jurini.brief에 직접 게시한다 (Metricool 대신, 무료).
+"""인스타그램 공식 API로 @byeolil.office에 직접 게시한다 (Metricool 대신, 무료).
 
 사용법:
   python3 tools/ig_post.py check  --token <토큰파일>                      # 연결 확인만 (게시 안 함)
@@ -9,7 +9,7 @@
   (--dry-run 을 붙이면 컨테이너 준비까지만 하고 게시하지 않는다)
 
 - 토큰은 비공개 저장소 subin9222/jurini-secrets 의 ig_token.txt (절대 이 공개 저장소에 넣지 않는다).
-- 게시 직전에 토큰이 가리키는 계정 이름이 반드시 'jurini.brief'인지 확인하고, 아니면 멈춘다.
+- 게시 직전에 토큰이 가리키는 계정 이름이 반드시 'byeolil.office'인지 확인하고, 아니면 멈춘다.
 - 미디어는 이 공개 저장소의 raw.githubusercontent.com 주소를 인스타그램이 직접 가져간다(먼저 push 필요).
 - 캡션: cards/<날짜>/caption.txt (캐러셀), reel_caption.txt (릴스). 해시태그 5개 초과면 멈춘다.
 - media_publish 가 오류를 돌려줘도 실제로는 게시되는 경우가 있다(2026-11-24 두 번 발생, 403 code 4 / 2207051).
@@ -28,8 +28,8 @@ import urllib.request
 from pathlib import Path
 
 API = "https://graph.facebook.com/v21.0"
-IG_USER = "17841443507103115"          # @jurini.brief
-EXPECTED = "byeolil.office"   # 2026-12-02 계정 아이디를 jurini.brief → naeil.corp 로 변경(주식회사 내일상사)
+IG_USER = "17841443507103115"          # @byeolil.office
+EXPECTED = "byeolil.office"   # 계정 아이디: jurini.brief → naeil.corp(2026-12-02) → byeolil.office(주식회사 별일, 2026-12-05 확인)
 RAW = "https://raw.githubusercontent.com/subin9222/jurini-brief-cards/main/"
 REPO = Path(__file__).resolve().parent.parent
 
