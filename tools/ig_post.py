@@ -29,7 +29,7 @@ from pathlib import Path
 
 API = "https://graph.facebook.com/v21.0"
 IG_USER = "17841443507103115"          # @jurini.brief
-EXPECTED = "naeil.corp"   # 2026-12-02 계정 아이디를 jurini.brief → naeil.corp 로 변경(주식회사 내일상사)
+EXPECTED = "byeolil.office"   # 2026-12-02 계정 아이디를 jurini.brief → naeil.corp 로 변경(주식회사 내일상사)
 RAW = "https://raw.githubusercontent.com/subin9222/jurini-brief-cards/main/"
 REPO = Path(__file__).resolve().parent.parent
 
