@@ -10,7 +10,11 @@
 
 - 토큰은 비공개 저장소 subin9222/jurini-secrets 의 ig_token.txt (절대 이 공개 저장소에 넣지 않는다).
 - 게시 직전에 토큰이 가리키는 계정 이름이 반드시 'byeolil.office'인지 확인하고, 아니면 멈춘다.
-- 미디어는 이 공개 저장소의 raw.githubusercontent.com 주소를 인스타그램이 직접 가져간다(먼저 push 필요).
+- 카드 이미지는 이 공개 저장소의 raw.githubusercontent.com 주소를 인스타그램이 직접 가져간다(먼저 push 필요).
+- 릴스 영상은 기본값으로 공식 '재개 가능 업로드'(rupload.facebook.com)로 파일을 직접 보낸다.
+  rupload 는 Claude 작업 환경에선 막혀 있어 GitHub Actions(.github/workflows/ig-post.yml)에서 돌린다.
+  예전 방식(주소로 가져가기)은 --upload url.
+- 릴스는 캡션 첫 줄이 같은 VIDEO 가 이미 있으면 스스로 건너뛴다(중복 방지).
 - 캡션: cards/<날짜>/caption.txt (캐러셀), reel_caption.txt (릴스). 해시태그 5개 초과면 멈춘다.
 - media_publish 가 오류를 돌려줘도 실제로는 게시되는 경우가 있다(2026-11-24 두 번 발생, 403 code 4 / 2207051).
   그래서 게시 오류가 나면 최근 게시물을 조회해 같은 캡션의 새 게시물이 있으면 '게시 확인'으로 처리하고 그 링크를 출력한다.
@@ -20,14 +24,16 @@ import argparse
 import calendar
 import json
 import re
+import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
 
-API = "https://graph.facebook.com/v21.0"
+API = "https://graph.facebook.com/v26.0"   # v21.0은 2027-01-21 만료(공식 버전표) → 2026-12-08 v26.0으로 올림
 IG_USER = "17841443507103115"          # @byeolil.office
 EXPECTED = "byeolil.office"   # 계정 아이디: jurini.brief → naeil.corp(2026-12-02) → byeolil.office(주식회사 별일, 2026-12-05 확인)
 RAW = "https://raw.githubusercontent.com/subin9222/jurini-brief-cards/main/"
@@ -101,6 +107,46 @@ def find_published(tok, caption, since, tries=4, wait=10):
     return None
 
 
+def reel_already_posted(tok, caption):
+    """캡션 첫 줄이 같은 VIDEO(릴스)가 최근 10개 안에 있으면 링크를 출력하고 True (캐러셀은 무시)."""
+    first = caption.strip().splitlines()[0].strip()
+    for m in recent_media(tok, 10):
+        cap = (m.get("caption") or "").strip().splitlines()
+        if m.get("media_type") == "VIDEO" and cap and cap[0].strip() == first:
+            print(f"이미 올라간 릴스가 있어 건너뛰어요(중복 방지): {m.get('permalink')}")
+            return True
+    return False
+
+
+def spec_copy(src):
+    """공식 릴스 규격에 맞춘 임시 사본을 만든다. 화면은 그대로 복사(-c:v copy), 바꾸는 건 포장뿐:
+    편집 목록 제거(규격: no edit lists), moov 앞쪽(faststart), 오디오 AAC 128kbps(규격 권장)."""
+    out = Path(tempfile.mkdtemp()) / "reel_spec.mp4"
+    cmd = ["ffmpeg", "-v", "error", "-y", "-i", str(src), "-c:v", "copy", "-c:a", "aac", "-b:a", "128k",
+           "-use_editlist", "0", "-movflags", "+faststart", str(out)]
+    try:
+        subprocess.run(cmd, check=True)
+    except (FileNotFoundError, subprocess.CalledProcessError) as e:
+        print(f"규격 사본을 못 만들어 원본을 그대로 보내요({e}).")
+        return Path(src)
+    return out
+
+
+def upload_file(tok, uri, path):
+    """재개 가능 업로드: 영상 바이트를 rupload.facebook.com 으로 직접 보낸다(공식 문서 방식)."""
+    data = Path(path).read_bytes()
+    req = urllib.request.Request(uri, data=data, method="POST", headers={
+        "Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(len(data))})
+    try:
+        with urllib.request.urlopen(req, timeout=600) as r:
+            res = json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        raise ApiError(f"영상 업로드 오류 {e.code}: {e.read().decode(errors='replace')[:500]}")
+    if not res.get("success"):
+        raise ApiError(f"영상 업로드 실패: {res}")
+    print(f"영상 업로드 완료({len(data) / 1e6:.1f}MB)")
+
+
 def publish(tok, cid, dry, caption):
     if dry:
         print(f"[dry-run] 컨테이너 {cid} 준비 완료 — 게시하지 않음")
@@ -128,6 +174,7 @@ def main():
     ap.add_argument("--token", required=True)
     ap.add_argument("--date")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--upload", choices=["resumable", "url"], default="resumable")  # 릴스 영상 전송 방식
     ap.add_argument("--max-items", type=int, default=10)  # 공식 문서상 API 캐러셀 상한은 10장
     a = ap.parse_args()
     tok = Path(a.token).read_text().strip()
@@ -169,9 +216,15 @@ def main():
         if not (folder / "reel.mp4").exists():
             raise SystemExit("reel.mp4 가 없어요.")
         caption = read_caption(folder, "reel_caption.txt")
-        r = call(tok, "POST", f"{IG_USER}/media", {"media_type": "REELS", "video_url": base + "reel.mp4",
-                                                   "caption": caption, "share_to_feed": "true",
-                                                   "thumb_offset": "1500"})
+        if reel_already_posted(tok, caption):
+            return
+        params = {"media_type": "REELS", "caption": caption, "share_to_feed": "true", "thumb_offset": "1500"}
+        if a.upload == "url":   # 예전 방식: 인스타그램이 GitHub 주소에서 직접 가져감
+            r = call(tok, "POST", f"{IG_USER}/media", dict(params, video_url=base + "reel.mp4"))
+        else:                   # 공식 재개 가능 업로드: 영상 파일을 직접 보냄(rupload.facebook.com)
+            video = spec_copy(folder / "reel.mp4")
+            r = call(tok, "POST", f"{IG_USER}/media", dict(params, upload_type="resumable"))
+            upload_file(tok, r["uri"], video)
         wait_ready(tok, r["id"], "릴스", timeout=420)
         publish(tok, r["id"], a.dry_run, caption)
 

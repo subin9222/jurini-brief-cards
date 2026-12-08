@@ -1,0 +1,69 @@
+# 인스타그램(@byeolil.office) 게시 자동화
+# - Actions 탭 → "Instagram 게시" → Run workflow 로 손으로 돌리거나,
+#   Claude 예약 작업이 GitHub API(workflow dispatch)로 돌린다.
+# - 토큰은 저장소 Settings → Secrets and variables → Actions 의 IG_TOKEN 에만 둔다(로그에 찍히지 않음).
+name: Instagram 게시
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "카드 폴더 이름 (예: 2026-12-07-ep04)"
+        required: true
+      kind:
+        description: "무엇을 올릴까요"
+        type: choice
+        options: [reel, carousel, check]
+        default: reel
+      dry_run:
+        description: "시험 모드(업로드·준비까지만, 게시 안 함)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: ig-post   # 동시에 두 번 돌지 않게(중복 게시 방지)
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: ffmpeg 설치
+        if: inputs.kind == 'reel'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: 토큰 준비
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: |
+          if [ -z "$IG_TOKEN" ]; then echo "IG_TOKEN 비밀값이 없어요"; exit 1; fi
+          umask 077 && printf '%s' "$IG_TOKEN" > "$RUNNER_TEMP/ig_token.txt"
+
+      - name: 게시
+        env:
+          DATE: ${{ inputs.date }}
+          KIND: ${{ inputs.kind }}
+          DRY: ${{ inputs.dry_run }}
+        run: |
+          set -o pipefail
+          T="$RUNNER_TEMP/ig_token.txt"
+          if [ "$KIND" = "check" ]; then python3 tools/ig_post.py recent --token "$T"; exit 0; fi
+          EXTRA=""; [ "$DRY" = "true" ] && EXTRA="--dry-run"
+          python3 tools/ig_post.py "$KIND" --token "$T" --date "$DATE" $EXTRA 2>&1 | tee "$RUNNER_TEMP/out.txt"
+
+      - name: 결과 요약
+        if: always()
+        run: |
+          {
+            echo "### Instagram 게시 결과 (${{ inputs.kind }} · ${{ inputs.date }})"
+            echo '```'
+            grep -E "게시 완료|게시 확인|이미 올라간|dry-run|오류|실패|멈춤" "$RUNNER_TEMP/out.txt" 2>/dev/null | sed 's/"fbtrace_id":"[^"]*"//' || echo "(출력 없음)"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          rm -f "$RUNNER_TEMP/ig_token.txt"
