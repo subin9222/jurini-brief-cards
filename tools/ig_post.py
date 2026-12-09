@@ -58,6 +58,17 @@ def call(tok, method, path, params=None):
         raise ApiError(f"API 오류 {e.code} ({path}): {body[:500]}")
 
 
+def use_instagram_login(tok):
+    """'Instagram 로그인' 방식 토큰(IG로 시작)이면 graph.instagram.com 을 쓴다(Facebook 로그인 토큰은 EAA로 시작).
+    같은 계정이라도 앱·API 경로가 달라, Facebook 로그인 경로에서 막힌 릴스 게시가 여기선 될 수 있는지 시험하려고 추가(2026-12-09)."""
+    global API, IG_USER
+    if not tok.startswith("IG"):
+        return
+    API = "https://graph.instagram.com/v26.0"
+    IG_USER = str(call(tok, "GET", "me", {"fields": "user_id"})["user_id"])
+    print("Instagram 로그인 방식 토큰 → graph.instagram.com 사용")
+
+
 def check_account(tok):
     me = call(tok, "GET", IG_USER, {"fields": "username"})
     if me.get("username") != EXPECTED:
@@ -194,6 +205,7 @@ def main():
     ap.add_argument("--max-items", type=int, default=10)  # 공식 문서상 API 캐러셀 상한은 10장
     a = ap.parse_args()
     tok = Path(a.token).read_text().strip()
+    use_instagram_login(tok)
     check_account(tok)
     if a.action == "check":
         return
