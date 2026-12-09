@@ -11,9 +11,10 @@
 - 토큰은 비공개 저장소 subin9222/jurini-secrets 의 ig_token.txt (절대 이 공개 저장소에 넣지 않는다).
 - 게시 직전에 토큰이 가리키는 계정 이름이 반드시 'byeolil.office'인지 확인하고, 아니면 멈춘다.
 - 카드 이미지는 이 공개 저장소의 raw.githubusercontent.com 주소를 인스타그램이 직접 가져간다(먼저 push 필요).
-- 릴스 영상은 기본값으로 공식 '재개 가능 업로드'(rupload.facebook.com)로 파일을 직접 보낸다.
-  rupload 는 Claude 작업 환경에선 막혀 있어 GitHub Actions(.github/workflows/ig-post.yml)에서 돌린다.
-  예전 방식(주소로 가져가기)은 --upload url.
+- 릴스 영상은 기본값(--upload url)으로 GitHub 주소를 인스타그램이 가져간다.
+  공식 '재개 가능 업로드'(--upload resumable, rupload.facebook.com)는 2026-12-09 시험에서 세 방식 모두
+  ProcessingFailedError — 문서상 'Facebook Login for Business' 앱 전용이라 지금 토큰으로는 안 됨.
+  GitHub Actions(.github/workflows/ig-post.yml)에서 돌린다.
 - 릴스는 캡션 첫 줄이 같은 VIDEO 가 이미 있으면 스스로 건너뛴다(중복 방지).
 - 캡션: cards/<날짜>/caption.txt (캐러셀), reel_caption.txt (릴스). 해시태그 5개 초과면 멈춘다.
 - media_publish 가 오류를 돌려줘도 실제로는 게시되는 경우가 있다(2026-11-24 두 번 발생, 403 code 4 / 2207051).
@@ -188,7 +189,7 @@ def main():
     ap.add_argument("--token", required=True)
     ap.add_argument("--date")
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--upload", choices=["resumable", "resumable-original", "resumable-url", "url"], default="resumable")  # 릴스 영상 전송 방식
+    ap.add_argument("--upload", choices=["resumable", "resumable-original", "resumable-url", "url"], default="url")  # 릴스 영상 전송 방식
     ap.add_argument("--max-items", type=int, default=10)  # 공식 문서상 API 캐러셀 상한은 10장
     a = ap.parse_args()
     tok = Path(a.token).read_text().strip()

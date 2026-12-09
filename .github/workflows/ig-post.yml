@@ -16,10 +16,10 @@ on:
         options: [reel, carousel, check]
         default: reel
       upload:
-        description: "릴스 영상 전송 방식(보통은 resumable)"
+        description: "릴스 영상 전송 방식(보통은 url · resumable은 Facebook Login for Business 앱 필요)"
         type: choice
-        options: [resumable, resumable-original, resumable-url, url]
-        default: resumable
+        options: [url, resumable, resumable-original, resumable-url]
+        default: url
       dry_run:
         description: "시험 모드(업로드·준비까지만, 게시 안 함)"
         type: boolean
@@ -61,7 +61,7 @@ jobs:
           T="$RUNNER_TEMP/ig_token.txt"
           if [ "$KIND" = "check" ]; then python3 tools/ig_post.py recent --token "$T" 2>&1 | tee "$RUNNER_TEMP/out.txt"; exit 0; fi
           EXTRA=""; [ "$DRY" = "true" ] && EXTRA="--dry-run"
-          [ "$KIND" = "reel" ] && EXTRA="$EXTRA --upload ${UPLOAD:-resumable}"
+          [ "$KIND" = "reel" ] && EXTRA="$EXTRA --upload ${UPLOAD:-url}"
           python3 tools/ig_post.py "$KIND" --token "$T" --date "$DATE" $EXTRA 2>&1 | tee "$RUNNER_TEMP/out.txt"
 
       - name: 결과 요약
