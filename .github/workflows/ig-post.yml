@@ -20,6 +20,10 @@ on:
         type: choice
         options: [url, resumable, resumable-original, resumable-url]
         default: url
+      allow_duplicate:
+        description: "같은 캡션 릴스가 있어도 올리기(시험용 · 보통은 끔)"
+        type: boolean
+        default: false
       dry_run:
         description: "시험 모드(업로드·준비까지만, 게시 안 함)"
         type: boolean
@@ -56,12 +60,14 @@ jobs:
           KIND: ${{ inputs.kind }}
           DRY: ${{ inputs.dry_run }}
           UPLOAD: ${{ inputs.upload }}
+          DUP: ${{ inputs.allow_duplicate }}
         run: |
           set -o pipefail
           T="$RUNNER_TEMP/ig_token.txt"
           if [ "$KIND" = "check" ]; then python3 tools/ig_post.py recent --token "$T" 2>&1 | tee "$RUNNER_TEMP/out.txt"; exit 0; fi
           EXTRA=""; [ "$DRY" = "true" ] && EXTRA="--dry-run"
           [ "$KIND" = "reel" ] && EXTRA="$EXTRA --upload ${UPLOAD:-url}"
+          [ "$DUP" = "true" ] && EXTRA="$EXTRA --allow-duplicate"
           python3 tools/ig_post.py "$KIND" --token "$T" --date "$DATE" $EXTRA 2>&1 | tee "$RUNNER_TEMP/out.txt"
 
       - name: 결과 요약

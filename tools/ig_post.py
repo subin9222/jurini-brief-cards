@@ -189,6 +189,7 @@ def main():
     ap.add_argument("--token", required=True)
     ap.add_argument("--date")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--allow-duplicate", action="store_true")  # 운영자가 명시적으로 원할 때만(시험 게시 등)
     ap.add_argument("--upload", choices=["resumable", "resumable-original", "resumable-url", "url"], default="url")  # 릴스 영상 전송 방식
     ap.add_argument("--max-items", type=int, default=10)  # 공식 문서상 API 캐러셀 상한은 10장
     a = ap.parse_args()
@@ -231,7 +232,9 @@ def main():
         if not (folder / "reel.mp4").exists():
             raise SystemExit("reel.mp4 가 없어요.")
         caption = read_caption(folder, "reel_caption.txt")
-        if reel_already_posted(tok, caption):
+        if a.allow_duplicate:
+            print("중복 방지를 끄고 진행해요(운영자 요청).")
+        elif reel_already_posted(tok, caption):
             return
         params = {"media_type": "REELS", "caption": caption, "share_to_feed": "true", "thumb_offset": "1500"}
         if a.upload == "url":   # 예전 방식: 인스타그램이 GitHub 주소에서 직접 가져감
