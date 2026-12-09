@@ -15,6 +15,11 @@ on:
         type: choice
         options: [reel, carousel, check]
         default: reel
+      upload:
+        description: "릴스 영상 전송 방식(보통은 resumable)"
+        type: choice
+        options: [resumable, resumable-original, resumable-url, url]
+        default: resumable
       dry_run:
         description: "시험 모드(업로드·준비까지만, 게시 안 함)"
         type: boolean
@@ -50,11 +55,13 @@ jobs:
           DATE: ${{ inputs.date }}
           KIND: ${{ inputs.kind }}
           DRY: ${{ inputs.dry_run }}
+          UPLOAD: ${{ inputs.upload }}
         run: |
           set -o pipefail
           T="$RUNNER_TEMP/ig_token.txt"
           if [ "$KIND" = "check" ]; then python3 tools/ig_post.py recent --token "$T" 2>&1 | tee "$RUNNER_TEMP/out.txt"; exit 0; fi
           EXTRA=""; [ "$DRY" = "true" ] && EXTRA="--dry-run"
+          [ "$KIND" = "reel" ] && EXTRA="$EXTRA --upload ${UPLOAD:-resumable}"
           python3 tools/ig_post.py "$KIND" --token "$T" --date "$DATE" $EXTRA 2>&1 | tee "$RUNNER_TEMP/out.txt"
 
       - name: 결과 요약

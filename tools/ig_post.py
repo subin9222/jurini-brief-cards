@@ -132,8 +132,17 @@ def spec_copy(src):
     return out
 
 
-def upload_file(tok, uri, path):
-    """재개 가능 업로드: 영상 바이트를 rupload.facebook.com 으로 직접 보낸다(공식 문서 방식)."""
+def upload_file(tok, uri, path, file_url=None):
+    """재개 가능 업로드: 영상 바이트(또는 file_url)를 rupload.facebook.com 으로 보낸다(공식 문서 방식)."""
+    if file_url:
+        cfg = f'header = "Authorization: OAuth {tok}"\nheader = "file_url: {file_url}"\n'
+        p = subprocess.run(["curl", "-sS", "-X", "POST", "--max-time", "600", "-K", "-", "-w", "\n%{http_code}", uri],
+                           input=cfg, capture_output=True, text=True)
+        body, _, code = p.stdout.rpartition("\n")
+        if p.returncode != 0 or code != "200":
+            raise ApiError(f"영상 업로드(file_url) 오류 {code}: {(body or p.stderr)[:500]}")
+        print(f"영상 업로드(file_url) 응답: {body[:200]}")
+        return
     size = Path(path).stat().st_size
     # 공식 문서 예시와 똑같이 curl --data-binary 로 보낸다. 토큰은 명령줄이 아니라 표준입력 설정으로 넘긴다.
     cfg = (f'header = "Authorization: OAuth {tok}"\nheader = "offset: 0"\nheader = "file_size: {size}"\n'
@@ -179,7 +188,7 @@ def main():
     ap.add_argument("--token", required=True)
     ap.add_argument("--date")
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--upload", choices=["resumable", "url"], default="resumable")  # 릴스 영상 전송 방식
+    ap.add_argument("--upload", choices=["resumable", "resumable-original", "resumable-url", "url"], default="resumable")  # 릴스 영상 전송 방식
     ap.add_argument("--max-items", type=int, default=10)  # 공식 문서상 API 캐러셀 상한은 10장
     a = ap.parse_args()
     tok = Path(a.token).read_text().strip()
@@ -227,9 +236,12 @@ def main():
         if a.upload == "url":   # 예전 방식: 인스타그램이 GitHub 주소에서 직접 가져감
             r = call(tok, "POST", f"{IG_USER}/media", dict(params, video_url=base + "reel.mp4"))
         else:                   # 공식 재개 가능 업로드: 영상 파일을 직접 보냄(rupload.facebook.com)
-            video = spec_copy(folder / "reel.mp4")
             r = call(tok, "POST", f"{IG_USER}/media", dict(params, upload_type="resumable"))
-            upload_file(tok, r["uri"], video)
+            if a.upload == "resumable-url":   # rupload 에 파일 대신 공개 주소를 알려 줌(file_url 헤더)
+                upload_file(tok, r["uri"], None, file_url=base + "reel.mp4")
+            else:
+                video = folder / "reel.mp4" if a.upload == "resumable-original" else spec_copy(folder / "reel.mp4")
+                upload_file(tok, r["uri"], video)
         wait_ready(tok, r["id"], "릴스", timeout=420)
         publish(tok, r["id"], a.dry_run, caption)
 
