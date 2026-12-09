@@ -134,17 +134,22 @@ def spec_copy(src):
 
 def upload_file(tok, uri, path):
     """재개 가능 업로드: 영상 바이트를 rupload.facebook.com 으로 직접 보낸다(공식 문서 방식)."""
-    data = Path(path).read_bytes()
-    req = urllib.request.Request(uri, data=data, method="POST", headers={
-        "Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(len(data))})
+    size = Path(path).stat().st_size
+    # 공식 문서 예시와 똑같이 curl --data-binary 로 보낸다. 토큰은 명령줄이 아니라 표준입력 설정으로 넘긴다.
+    cfg = (f'header = "Authorization: OAuth {tok}"\nheader = "offset: 0"\nheader = "file_size: {size}"\n'
+           f'header = "Content-Type: application/octet-stream"\n')
+    p = subprocess.run(["curl", "-sS", "-X", "POST", "--max-time", "600", "-K", "-", "--data-binary", f"@{path}",
+                        "-w", "\n%{http_code}", uri], input=cfg, capture_output=True, text=True)
+    body, _, code = p.stdout.rpartition("\n")
+    if p.returncode != 0 or code != "200":
+        raise ApiError(f"영상 업로드 오류 {code}: {(body or p.stderr)[:500]}")
     try:
-        with urllib.request.urlopen(req, timeout=600) as r:
-            res = json.loads(r.read())
-    except urllib.error.HTTPError as e:
-        raise ApiError(f"영상 업로드 오류 {e.code}: {e.read().decode(errors='replace')[:500]}")
+        res = json.loads(body)
+    except ValueError:
+        raise ApiError(f"영상 업로드 응답을 읽지 못했어요: {body[:300]}")
     if not res.get("success"):
         raise ApiError(f"영상 업로드 실패: {res}")
-    print(f"영상 업로드 완료({len(data) / 1e6:.1f}MB)")
+    print(f"영상 업로드 완료({size / 1e6:.1f}MB)")
 
 
 def publish(tok, cid, dry, caption):
