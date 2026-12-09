@@ -202,7 +202,7 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--allow-duplicate", action="store_true")  # 운영자가 명시적으로 원할 때만(시험 게시 등)
     ap.add_argument("--upload", choices=["resumable", "resumable-original", "resumable-url", "url"], default="url")  # 릴스 영상 전송 방식
-    ap.add_argument("--max-items", type=int, default=10)  # 공식 문서상 API 캐러셀 상한은 10장
+    ap.add_argument("--max-items", type=int, default=20)  # 실제로 15~17장 캐러셀이 API로 게시됨(12/3·12/5·12/7·12/9) → 기본 20
     a = ap.parse_args()
     tok = Path(a.token).read_text().strip()
     use_instagram_login(tok)
